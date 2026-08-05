@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пастушенко Евгения — Резюме</title>
+    <!-- Font Awesome (иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+            color: #1e2a3a;
+        }
+
+        .resume {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            display: grid;
+            grid-template-columns: 30% 70%;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        /* Левая колонка */
+        .sidebar {
+            background: #1e2a3a;
+            color: #e9edf2;
+            padding: 40px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .sidebar .avatar {
+            text-align: center;
+        }
+
+        .avatar-circle {
+            width: 140px;
+            height: 140px;
+            background: #3a4a5e;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            font-weight: 600;
+            color: #ffffff;
+            border: 4px solid #6c8ba0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .sidebar .name {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+            text-align: center;
+            margin-bottom: 4px;
+            color: #ffffff;
+        }
+
+        .sidebar .title {
+            font-size: 15px;
+            font-weight: 400;
+            color: #b0c4d9;
+            text-align: center;
+            border-bottom: 1px solid #3a4a5e;
+            padding-bottom: 18px;
+            margin-bottom: 5px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #b0c4d9;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #3a4a5e;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            font-size: 16px;
+            width: 20px;
+            color: #6c8ba0;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .info-item i {
+            width: 20px;
+            color: #6c8ba0;
+            font-size: 14px;
+        }
+
+        .info-item a {
+            color: #e9edf2;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .info-item a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .sidebar .education-item,
+        .sidebar .course-item {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .sidebar .education-item strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .sidebar .course-item {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .sidebar .course-item li {
+            margin-bottom: 6px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .sidebar .course-item li::before {
+            content: "•";
+            color: #6c8ba0;
+            position: absolute;
+            left: 0;
+        }
+
+        .sidebar .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .sidebar .skills-tags span {
+            background: #3a4a5e;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #e9edf2;
+            letter-spacing: 0.3px;
+        }
+
+        /* Правая колонка */
+        .main {
+            padding: 40px 35px;
+            background: #ffffff;
+        }
+
+        .main .section-title {
+            color: #1e2a3a;
+            border-bottom-color: #dce3ec;
+            text-transform: uppercase;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .main .section-title i {
+            color: #3a7a9a;
+        }
+
+        .main .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .profile-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .main .info-row {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            margin: 8px 0 12px;
+        }
+
+        .main .info-row span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .main .info-row i {
+            color: #3a7a9a;
+            width: 18px;
+        }
+
+        .job {
+            margin-bottom: 28px;
+        }
+
+        .job-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+
+        .job-company {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e2a3a;
+        }
+
+        .job-period {
+            font-size: 14px;
+            color: #5a6f85;
+            font-weight: 500;
+        }
+
+        .job-role {
+            font-size: 15px;
+            font-weight: 600;
+            color: #3a7a9a;
+            margin: 0 0 6px 0;
+        }
+
+        .job-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .job-desc ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 8px 0 8px 0;
+        }
+
+        .job-desc ul li {
+            padding-left: 22px;
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        .job-desc ul li::before {
+            content: "→";
+            color: #3a7a9a;
+            position: absolute;
+            left: 0;
+            font-weight: 600;
+        }
+
+        .job-desc .result-list {
+            margin-top: 8px;
+        }
+
+        .job-desc .result-list li {
+            padding-left: 22px;
+            position: relative;
+            margin-bottom: 3px;
+        }
+
+        .job-desc .result-list li::before {
+            content: "✓";
+            color: #2a7a4a;
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        .job-desc .sub-list {
+            margin-left: 20px;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job-desc .sub-list li {
+            padding-left: 22px;
+            position: relative;
+        }
+
+        .job-desc .sub-list li::before {
+            content: "—";
+            color: #6c8ba0;
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight {
+            background: #f0f4fa;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 500;
+            color: #1e2a3a;
+        }
+
+        .competence-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 30px;
+            margin-top: 8px;
+        }
+
+        .competence-block {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .competence-block strong {
+            color: #1e2a3a;
+            display: block;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .competence-block ul {
+            list-style: none;
+            padding-left: 16px;
+        }
+
+        .competence-block ul li {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 2px;
+        }
+
+        .competence-block ul li::before {
+            content: "•";
+            color: #3a7a9a;
+            position: absolute;
+            left: 0;
+        }
+
+        .method-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            margin-top: 6px;
+        }
+
+        .method-tags span {
+            background: #eef2f5;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #1e2a3a;
+        }
+
+        /* Адаптив */
+        @media (max-width: 820px) {
+            .resume {
+                grid-template-columns: 1fr;
+                border-radius: 16px;
+            }
+            .sidebar {
+                padding: 30px 20px;
+            }
+            .main {
+                padding: 30px 20px;
+            }
+            .avatar-circle {
+                width: 110px;
+                height: 110px;
+                font-size: 48px;
+            }
+            .competence-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .job-period {
+                margin-top: 2px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .main .info-row {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        /* Дополнительные мелочи */
+        .mt-1 { margin-top: 6px; }
+        .mb-1 { margin-bottom: 6px; }
+        .text-muted { color: #5a6f85; }
+        .fw-600 { font-weight: 600; }
+        .divider-light {
+            border: none;
+            border-top: 1px solid #dce3ec;
+            margin: 12px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+
+        <!-- ЛЕВАЯ КОЛОНКА (sidebar) -->
+        <div class="sidebar">
+            <!-- Фото / аватар -->
+            <div class="avatar">
+                <div class="avatar-circle">ЕП</div>
+                <div class="name">Пастушенко<br>Евгения</div>
+                <div class="title">Руководитель отдела развития<br>и автоматизации БП</div>
+            </div>
+
+            <!-- Личная информация -->
+            <div>
+                <div class="section-title"><i class="fas fa-user-circle"></i> Личная информация</div>
+                <div class="info-item"><i class="fas fa-flag"></i> Российская Федерация</div>
+                <div class="info-item"><i class="fas fa-calendar-alt"></i> 28.08.1985</div>
+                <div class="info-item"><i class="fas fa-venus-mars"></i> Женский</div>
+                <div class="info-item"><i class="fas fa-users"></i> Замужем (есть дети)</div>
+            </div>
+
+            <!-- Контакты -->
+            <div>
+                <div class="section-title"><i class="fas fa-address-card"></i> Контакты</div>
+                <div class="info-item"><i class="fas fa-phone-alt"></i> <a href="tel:+79198300501">+7 (919) 830-05-01</a></div>
+                <div class="info-item"><i class="fas fa-envelope"></i> <a href="mailto:e-pastushenko@live.ru">e-pastushenko@live.ru</a></div>
+                <div class="info-item"><i class="fas fa-map-marker-alt"></i> г. Саратов</div>
+                <div class="info-item"><i class="fab fa-telegram"></i> <a href="https://t.me/EAPastushenko" target="_blank">@EAPastushenko</a></div>
+            </div>
+
+            <!-- Образование -->
+            <div>
+                <div class="section-title"><i class="fas fa-graduation-cap"></i> Образование</div>
+                <div class="education-item">
+                    <strong>Саратовский Социально-Экономический Университет</strong><br>
+                    Экономики и менеджмента<br>
+                    Менеджер организации<br>
+                    <span class="text-muted" style="color:#b0c4d9;">2008</span>
+                </div>
+            </div>
+
+            <!-- Курсы и тренинги -->
+            <div>
+                <div class="section-title"><i class="fas fa-chalkboard-teacher"></i> Курсы &amp; тренинги</div>
+                <ul class="course-item">
+                    <li>Участник клуба «Школа менеджмента Стратоплан»</li>
+                    <li>Михаил Сафонов «Управление возможностями» — периодическое участие в семинарах и практиках</li>
+                </ul>
+            </div>
+
+            <!-- Профессиональные компетенции (кратко) -->
+            <div>
+                <div class="section-title"><i class="fas fa-tools"></i> Ключевые навыки</div>
+                <div class="skills-tags">
+                    <span>Product Management</span>
+                    <span>BPMN</span>
+                    <span>Agile/Scrum</span>
+                    <span>KPI</span>
+                    <span>Onboarding</span>
+                    <span>CRM</span>
+                    <span>Workflow</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА (main) -->
+        <div class="main">
+
+            <!-- Обо мне -->
+            <div>
+                <div class="section-title"><i class="fas fa-user-tie"></i> Обо мне</div>
+                <div class="profile-text">
+                    Руководитель продуктовых и проектных инициатив в разработке внутренних ИТ-систем. Управляю проектами от идеи до внедрения с фокусом на операционную эффективность и финансовый результат. Имею опыт управления кросс-функциональными командами разработки и аналитики.
+                </div>
+            </div>
+
+            <!-- Основная информация -->
+            <div>
+                <div class="section-title"><i class="fas fa-briefcase"></i> Основная информация</div>
+                <div class="info-row">
+                    <span><i class="fas fa-clock"></i> Занятость: полный день</span>
+                    <span><i class="fas fa-laptop-house"></i> Формат: удаленный, офис, гибрид</span>
+                </div>
+            </div>
+
+            <!-- Опыт работы -->
+            <div>
+                <div class="section-title"><i class="fas fa-history"></i> Опыт работы</div>
+
+                <!-- ООО «Вудз анд Диджитс» -->
+                <div class="job">
+                    <div class="job-header">
+                        <span class="job-company">ООО «Вудз анд Диджитс»</span>
+                        <span class="job-period">с 17.06.2022 – настоящее время</span>
+                    </div>
+                    <div class="job-role">Руководитель отдела развития и автоматизации бизнес-процессов</div>
+                    <div class="job-desc">
+                        <p><span class="highlight">Роль:</span> Руководитель трансформации и процессных изменений</p>
+                        <div><strong>Ключевые инициативы:</strong></div>
+                        <ul>
+                            <li>Перевод разработки на agile;</li>
+                            <li>Формирование структуры и регламентов работы отдела развития и автоматизации;</li>
+                            <li>Внедрение KPI-системы, привязка результатов к целям подразделения;</li>
+                            <li>Оптимизация ФОТ с балансировкой нагрузки и эффективности;</li>
+                            <li>Разработка регламентов и стандартов работы;</li>
+                            <li>Создание системы управления результативностью (KPI).</li>
+                        </ul>
+                        <div><strong>Ключевые результаты для бизнеса:</strong></div>
+                        <ul class="result-list">
+                            <li><strong>Сервис расчета индивидуальных сроков поставки</strong>
+                                <ul class="sub-list">
+                                    <li>Сокращение недопоставок в 2 раза</li>
+                                    <li>Повышение точности логистики и удовлетворённости клиентов</li>
+                                </ul>
+                            </li>
+                            <li><strong>Сервис автоматического подбора сервисных услуг</strong>
+                                <ul class="sub-list">
+                                    <li>Полностью исключён ручной подбор услуг дизайнерами</li>
+                                    <li>Снижение репутационных рисков и ошибок в договорах</li>
+                                </ul>
+                            </li>
+                            <li><strong>Дистанционное подписание документов</strong>
+                                <ul class="sub-list">
+                                    <li>30% клиентов обслуживаются удалённо</li>
+                                    <li>Повышение конверсии и удобства клиентского пути</li>
+                                </ul>
+                            </li>
+                            <li><strong>Сервис онлайн-кредитования</strong>
+                                <ul class="sub-list">
+                                    <li>Ускорение клиентского процесса</li>
+                                    <li>Повышение доступности покупки</li>
+                                </ul>
+                            </li>
+                            <li><strong>Сервис оформления кредитов</strong>
+                                <ul class="sub-list">
+                                    <li>Сокращение времени выдачи кредита в 4 раза</li>
+                                    <li>Оптимизация штата кредитных экспертов на 25%</li>
+                                </ul>
+                            </li>
+                            <li><strong>Автоматическое одобрение доставок</strong>
+                                <ul class="sub-list">
+                                    <li>Снижение объёма ручной обработки в 4 раза</li>
+                                    <li>Оптимизация штата логистов в 2 раза</li>
+                                </ul>
+                            </li>
+                            <li><strong>Интеграция оплаты через СБП</strong>
+                                <ul class="sub-list">
+                                    <li>Снижение комиссии за эквайринг в 2,5 раза</li>
+                                    <li>Прямое сокращение операционных расходов</li>
+                                </ul>
+                            </li>
+                            <li><strong>Автоматизация NPS-обзвона</strong>
+                                <ul class="sub-list">
+                                    <li>80% звонков переведено на автообзвон</li>
+                                    <li>Сокращение затрат на call-центр на 50%</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ООО «МФ Мария» -->
+                <div class="job">
+                    <div class="job-header">
+                        <span class="job-company">ООО «МФ Мария»</span>
+                        <span class="job-period">с 01.09.2016 по 17.06.2022</span>
+                    </div>
+                    <div class="job-role">Руководитель отдела развития и автоматизации бизнес-процессов</div>
+                    <div class="job-desc">
+                        <p><span class="highlight">Роль:</span> Операционный руководитель подразделения автоматизации</p>
+                        <div><strong>Ключевые инициативы:</strong></div>
+                        <ul>
+                            <li>Выстроена система onboarding новых сотрудников, сокращено время адаптации и выхода на продуктивность;</li>
+                            <li>Формирование зоны ответственности сотрудников и прозрачной системы оценки;</li>
+                            <li>Участие в разработке ИТ-стратегии компании на горизонтах 1, 3 и 5 лет;</li>
+                            <li>Формирование инициатив по развитию автоматизации и цифровизации процессов;</li>
+                            <li>Проектирование workflow обработки обращений;</li>
+                            <li>Внедрение прозрачной системы приоритезации задач;</li>
+                            <li>Контроль исполнения и управление загрузкой команды.</li>
+                        </ul>
+                        <div><strong>Ключевые результаты для бизнеса:</strong></div>
+                        <ul class="result-list">
+                            <li>Разработка и внедрение workflow обработки запросов — структурирование входящего потока задач, снижение хаотичности;</li>
+                            <li>Системное распределение задач и контроль исполнения, повышение соблюдения сроков;</li>
+                            <li>Обеспечение стабильной поддержки текущих ИТ-продуктов без деградации качества сервиса;</li>
+                            <li>Выстроена система onboarding новых сотрудников, сокращено время адаптации и выхода на продуктивность;</li>
+                            <li>Формирование зоны ответственности сотрудников и прозрачной системы оценки.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Профессиональные компетенции (полный список) -->
+            <div>
+                <div class="section-title"><i class="fas fa-chess-queen"></i> Профессиональные компетенции</div>
+                <div class="competence-grid">
+                    <div class="competence-block">
+                        <strong>Product &amp; Delivery Management</strong>
+                        <ul>
+                            <li>Управление жизненным циклом продукта от гипотезы до внедрения</li>
+                            <li>Приоритезация бэклога на основе бизнес-эффекта и ресурсных ограничений</li>
+                            <li>Декомпозиция инициатив в эпики и фичи</li>
+                            <li>Контроль сроков, качества и загрузки команды</li>
+                            <li>Управление изменениями требований</li>
+                        </ul>
+                    </div>
+                    <div class="competence-block">
+                        <strong>Бизнес- и процессная аналитика</strong>
+                        <ul>
+                            <li>Сбор и структурирование требований</li>
+                            <li>Моделирование процессов в BPMN</li>
+                            <li>Анализ AS IS и проектирование TO BE</li>
+                            <li>Реинжиниринг процессов с расчётом операционного эффекта</li>
+                            <li>Подготовка ТЗ и функциональных требований</li>
+                        </ul>
+                    </div>
+                    <div class="competence-block" style="grid-column: 1 / -1;">
+                        <strong>Взаимодействие с бизнесом</strong>
+                        <ul>
+                            <li>Интервьюирование и выявление скрытых потребностей</li>
+                            <li>Проведение комитетов по приоритезации</li>
+                            <li>Защита решений перед руководством</li>
+                            <li>Внедрение изменений и обучение пользователей</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Управленческие компетенции -->
+            <div>
+                <div class="section-title"><i class="fas fa-people-arrows"></i> Управленческие компетенции</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin-top: 4px;">
+                    <span>• Лидерство в кросс-функциональных командах</span>
+                    <span>• Делегирование с учётом компетенций и загрузки</span>
+                    <span>• Управление ожиданиями стейкхолдеров</span>
+                    <span>• Работа в условиях неопределённости</span>
+                    <span>• Принятие решений на основе данных</span>
+                </div>
+            </div>
+
+            <!-- Методологии и инструменты -->
+            <div>
+                <div class="section-title"><i class="fas fa-code-branch"></i> Методологии и инструменты</div>
+                <div class="method-tags">
+                    <span>Agile / Scrum</span>
+                    <span>BPMN</span>
+                    <span>CJM</span>
+                    <span>User Stories</span>
+                    <span>Работа с CRM-системами</span>
+                </div>
+            </div>
+
+        </div>
+        <!-- конец main -->
+    </div>
+    <!-- конец resume -->
+</body>
+</html>
